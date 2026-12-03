@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AutoTier wykrywa otwarcie kolejki i otwiera jej wiadomość na Discordzie.">
+  <meta name="theme-color" content="#101210">
+  <title>AutoTier — monitor kolejek Discord</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header><div class="wrap bar">
+    <a class="brand" href="./"><span class="mark" aria-hidden="true">›</span>AutoTier</a>
+    <nav aria-label="Menu główne"><a href="./#dzialanie">Jak działa</a><a href="./#start">Konfiguracja</a><a href="https://github.com/nesza0146/auto-tier">GitHub ↗</a></nav>
+  </div></header>
+  
+<main>
+  <section class="wrap hero" aria-labelledby="headline">
+    <div>
+      <p class="kicker">Monitor kolejek Discord</p>
+      <h1 id="headline">Kolejka otwarta.<br>Wiadomość pod ręką.</h1>
+      <p class="lead">AutoTier nasłuchuje wybranego kanału i otwiera wiadomość z aktywnym przyciskiem kolejki. Kliknięcie i dołączenie są po Twojej stronie.</p>
+      <div class="actions"><a class="button" href="#start">Skonfiguruj AutoTier</a><a href="https://github.com/nesza0146/auto-tier">Kod na GitHubie ↗</a></div>
+    </div>
+    <figure class="terminal">
+      <figcaption><span>auto-tier</span><span>Przykład działania</span></figcaption>
+      <div class="log">
+        <p><b>01</b> Połączono z Discord Gateway</p>
+        <p><b>02</b> Aktywny przycisk „Join Queue”</p>
+        <p><b>03</b> Otwarto wiadomość w Discordzie</p>
+        <p><b>›</b> Wpisz rearm, aby wznowić nasłuch</p>
+      </div>
+    </figure>
+  </section>
+  <section class="band" id="dzialanie"><div class="wrap">
+    <h2>Jak działa nasłuch</h2>
+    <ol class="steps">
+      <li><span class="overline" aria-hidden="true">01</span><h3>Wybierz kanał</h3><p>Podaj ID kanału, autora wiadomości kolejki i oczekiwane etykiety przycisków.</p></li>
+      <li><span class="overline" aria-hidden="true">02</span><h3>Poczekaj na przycisk</h3><p>AutoTier reaguje na nowe wiadomości i zmiany przycisków przesłane przez Discord Gateway.</p></li>
+      <li><span class="overline" aria-hidden="true">03</span><h3>Dołącz w Discordzie</h3><p>Po wykryciu aktywnego przycisku monitor otwiera wiadomość i wstrzymuje nasłuch. Do kolejki dołączasz ręcznie.</p></li>
+    </ol>
+  </div></section>
+  <section class="band" id="start"><div class="wrap guide">
+    <div>
+      <h2>Konfiguracja</h2>
+      <p>Zainstaluj stabilnego Rusta. Utwórz bota w Discord Developer Portal, włącz <strong>Message Content Intent</strong> i nadaj botowi uprawnienia <strong>View Channel</strong> oraz <strong>Read Message History</strong> na kanale kolejki.</p>
+      <p><a href="https://github.com/nesza0146/auto-tier#setup">Instrukcja w repozytorium ↗</a> · Repozytorium wymaga dostępu.</p>
+    </div>
+    <div>
+      <p class="kicker">PowerShell / w katalogu projektu</p>
+      <pre><code>$env:DISCORD_BOT_TOKEN = "TOKEN_BOTA"
+$env:QUEUE_CHANNEL_ID = "ID_KANAŁU"
+$env:QUEUE_AUTHOR_ID = "ID_AUTORA_KOLEJKI"
+$env:QUEUE_LABELS = "Join,Join Queue,Enter Queue"
+cargo run --release</code></pre>
+      <p>Trzymaj token bota lokalnie. Po uruchomieniu użyj <code>rearm</code>, aby wznowić nasłuch, lub <code>stop</code>, aby go wstrzymać.</p>
+    </div>
+  </div></section>
+  <section class="band"><div class="wrap">
+    <h2>Pytania</h2>
+    <details><summary>Czy AutoTier zapisuje mnie do kolejki?</summary><p>AutoTier otwiera wiadomość. W Discordzie samodzielnie klikasz przycisk i sprawdzasz, czy kolejka przyjęła zgłoszenie.</p></details>
+    <details><summary>Czy mogę użyć tokena swojego konta?</summary><p>Do konfiguracji używaj wyłącznie tokena bota Discord.</p></details>
+    <details><summary>Co się dzieje, gdy etykieta jest inna?</summary><p>Wpisz dokładną etykietę w <code>QUEUE_LABELS</code>. Wielkość liter nie ma znaczenia.</p></details>
+  </div></section>
+</main>
+  <footer><div class="wrap bar"><span>AutoTier / narzędzie do kolejek</span><nav aria-label="Informacje o projekcie"><a href="terms.html">Regulamin</a><a href="privacy.html">Prywatność</a><a href="contact.html">Kontakt</a></nav></div></footer>
+</body>
+</html>
