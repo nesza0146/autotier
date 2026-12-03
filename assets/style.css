@@ -130,3 +130,43 @@ button.button { border: 0; cursor: pointer; font: inherit; font-weight: 750; }
 @media (max-width: 430px) {
   .contact-copy { grid-template-columns: minmax(0, 1fr); }
 }
+
+.hero {
+  background-image:
+    repeating-linear-gradient(90deg, transparent 0 23px, #ddff880b 23px 24px),
+    repeating-linear-gradient(0deg, transparent 0 23px, #ddff880b 23px 24px);
+  background-repeat: no-repeat;
+  background-position: right center;
+  background-size: min(58%, 620px) 76%;
+}
+.terminal figcaption { background: var(--bg); }
+.terminal figcaption span:first-child::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  vertical-align: .08em;
+}
+.plan { border-top: 2px solid #ddff8859; }
+.plan svg { display: block; margin-bottom: 12px; }
+.plan:focus-within { border-top-color: var(--accent); }
+.contact-copy input::selection { background: var(--accent); color: var(--bg); }
+
+@media (max-width: 740px) {
+  .hero { background-position: center bottom; background-size: 100% 48%; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .terminal { animation: terminal-appear 280ms ease-out both; }
+  .button { transition: background-color 140ms ease, transform 140ms ease; }
+  .button:active { transform: translateY(2px); }
+  @keyframes terminal-appear {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+@media (hover: hover) {
+  .plan:hover { border-top-color: var(--accent); }
+}
