@@ -64,23 +64,69 @@ button.button { border: 0; cursor: pointer; font: inherit; font-weight: 750; }
 .plan h2 { margin: 0; }
 .price { margin: 12px 0 20px; color: var(--fg); font: bold 2.4rem ui-monospace, monospace; }
 .price span { color: var(--muted); font-size: .85rem; }
-.contact-copy { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; }
-.contact-copy label { flex-basis: 100%; }
-.contact-copy input {
-  min-height: 44px;
-  min-width: 0;
-  width: 10rem;
-  padding: 8px 12px;
-  border: 1px solid var(--line);
-  background: var(--panel);
-  color: var(--fg);
-  font: 1rem ui-monospace, monospace;
-}
-.contact-copy button[hidden] { display: none; }
-.copy-status { min-height: 1.6em; color: var(--accent); }
 @media (max-width: 510px) {
   .plans { grid-template-columns: 1fr; }
   header .bar { gap: 4px; }
   header nav { width: 100%; column-gap: 16px; }
-  .contact-copy input, .contact-copy button { width: 100%; }
+}
+
+.contact-page {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 7vw, 88px);
+  padding-block: clamp(40px, 11vw, 132px);
+}
+.contact-intro h1 { margin: 0 0 .28em; }
+.contact-intro p { margin: 0; }
+.contact-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--accent);
+  box-shadow: 7px 7px 0 #090b09;
+}
+.contact-card-header {
+  padding: clamp(16px, 4vw, 26px);
+  border-bottom: 1px solid var(--line);
+}
+.contact-card h2 {
+  margin: 0;
+  color: var(--accent);
+  font: 650 1.05rem ui-monospace, Consolas, monospace;
+}
+.contact-card-body { padding: clamp(16px, 4vw, 26px); }
+.contact-card label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: .88rem;
+}
+.contact-copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+.contact-copy input {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--fg);
+  font: 600 1.1rem ui-monospace, Consolas, monospace;
+}
+.contact-copy .button { min-height: 48px; justify-content: center; }
+.contact-copy .button[hidden] { display: none; }
+.copy-status {
+  min-height: 1.5em;
+  margin: 10px 0 0;
+  color: var(--accent);
+  font-size: .9rem;
+}
+@media (max-width: 740px) {
+  .contact-page { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 430px) {
+  .contact-copy { grid-template-columns: minmax(0, 1fr); }
 }
