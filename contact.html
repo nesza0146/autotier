@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Contact the AutoTier project maintainer.">
+  <meta name="description" content="Contact AutoTier on Discord for pricing and support.">
   <meta name="theme-color" content="#101210">
   <title>Contact — AutoTier</title>
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
@@ -12,12 +12,20 @@
 <body>
   <header><div class="wrap bar">
     <a class="brand" href="./"><span class="mark" aria-hidden="true">›</span>AutoTier</a>
-    <nav aria-label="Main navigation"><a href="./#how-it-works">How it works</a></nav>
+    <nav aria-label="Main navigation"><a href="./#how-it-works">How it works</a><a href="pricing.html">Pricing</a><a href="contact.html" aria-current="page">Contact</a></nav>
   </div></header>
-  <main class="wrap prose"><h1>Contact</h1>
-<h2>Project maintainer</h2><p><a href="https://github.com/nesza0146">nesza0146 ↗</a></p>
-<h2>Bug reports</h2><p>If you have access to the project, <a href="https://github.com/nesza0146/auto-tier/issues">report a bug ↗</a>. Include your operating system, AutoTier version, steps to reproduce the issue, and any error message. Remove tokens and private information before posting.</p>
-</main>
+  <main class="wrap prose">
+    <h1>Contact</h1>
+    <h2>Discord</h2>
+    <p>Message us for access or help with AutoTier.</p>
+    <div class="contact-copy">
+      <label for="discord-username">Discord username</label>
+      <input id="discord-username" type="text" readonly value="nesza4">
+      <button class="button" type="button" id="copy-username" hidden>Copy username</button>
+    </div>
+    <p class="copy-status" id="copy-status" role="status"></p>
+  </main>
+  <script src="assets/contact.js" defer></script>
   <footer><div class="wrap bar"><span>AutoTier / Discord queue monitor</span><nav aria-label="Project information"><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a></nav></div></footer>
 </body>
 </html>
