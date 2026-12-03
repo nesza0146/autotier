@@ -1,69 +1,52 @@
 <!doctype html>
-<html lang="pl">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="AutoTier wykrywa otwarcie kolejki i otwiera jej wiadomość na Discordzie.">
+  <meta name="description" content="AutoTier watches a Discord channel and opens the queue message when its join button becomes active.">
   <meta name="theme-color" content="#101210">
-  <title>AutoTier — monitor kolejek Discord</title>
+  <title>AutoTier — Discord Queue Monitor</title>
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
   <header><div class="wrap bar">
     <a class="brand" href="./"><span class="mark" aria-hidden="true">›</span>AutoTier</a>
-    <nav aria-label="Menu główne"><a href="./#dzialanie">Jak działa</a><a href="./#start">Konfiguracja</a></nav>
+    <nav aria-label="Main navigation"><a href="./#how-it-works">How it works</a></nav>
   </div></header>
   
 <main>
   <section class="wrap hero" aria-labelledby="headline">
     <div>
-      <p class="kicker">Monitor kolejek Discord</p>
-      <h1 id="headline">Kolejka otwarta.<br>Wiadomość pod ręką.</h1>
-      <p class="lead">AutoTier nasłuchuje wybranego kanału i otwiera wiadomość z aktywnym przyciskiem kolejki. Kliknięcie i dołączenie są po Twojej stronie.</p>
-      <div class="actions"><a class="button" href="#start">Skonfiguruj AutoTier</a></div>
+      <p class="kicker">Discord queue monitor</p>
+      <h1 id="headline">Queue open.<br>Message ready.</h1>
+      <p class="lead">AutoTier watches a Discord channel and opens the queue message when its join button is active. You join directly in Discord.</p>
+      <div class="actions"><a class="button" href="#how-it-works">See how it works</a></div>
     </div>
     <figure class="terminal">
-      <figcaption><span>auto-tier</span><span>Przykład działania</span></figcaption>
+      <figcaption><span>auto-tier</span><span>Example session</span></figcaption>
       <div class="log">
-        <p><b>01</b> Połączono z Discord Gateway</p>
-        <p><b>02</b> Aktywny przycisk „Join Queue”</p>
-        <p><b>03</b> Otwarto wiadomość w Discordzie</p>
-        <p><b>›</b> Wpisz rearm, aby wznowić nasłuch</p>
+        <p><b>01</b> Connected to Discord Gateway</p>
+        <p><b>02</b> Found an active “Join Queue” button</p>
+        <p><b>03</b> Opened the queue message</p>
+        <p><b>›</b> Enter rearm to resume monitoring</p>
       </div>
     </figure>
   </section>
-  <section class="band" id="dzialanie"><div class="wrap">
-    <h2>Jak działa nasłuch</h2>
+  <section class="band" id="how-it-works"><div class="wrap">
+    <h2>How it works</h2>
     <ol class="steps">
-      <li><span class="overline" aria-hidden="true">01</span><h3>Wybierz kanał</h3><p>Podaj ID kanału, autora wiadomości kolejki i oczekiwane etykiety przycisków.</p></li>
-      <li><span class="overline" aria-hidden="true">02</span><h3>Poczekaj na przycisk</h3><p>AutoTier reaguje na nowe wiadomości i zmiany przycisków przesłane przez Discord Gateway.</p></li>
-      <li><span class="overline" aria-hidden="true">03</span><h3>Dołącz w Discordzie</h3><p>Po wykryciu aktywnego przycisku monitor otwiera wiadomość i wstrzymuje nasłuch. Do kolejki dołączasz ręcznie.</p></li>
+      <li><span class="overline" aria-hidden="true">01</span><h3>Choose a channel</h3><p>Tell AutoTier which channel, queue message author, and button labels to watch.</p></li>
+      <li><span class="overline" aria-hidden="true">02</span><h3>Wait for the queue</h3><p>AutoTier listens for new messages and button updates from Discord Gateway.</p></li>
+      <li><span class="overline" aria-hidden="true">03</span><h3>Join in Discord</h3><p>When AutoTier finds an active button, it opens the message and pauses monitoring. Click the button in Discord to join.</p></li>
     </ol>
   </div></section>
-  <section class="band" id="start"><div class="wrap guide">
-    <div>
-      <h2>Konfiguracja</h2>
-      <p>Zainstaluj stabilnego Rusta. Utwórz bota w Discord Developer Portal, włącz <strong>Message Content Intent</strong> i nadaj botowi uprawnienia <strong>View Channel</strong> oraz <strong>Read Message History</strong> na kanale kolejki.</p>
-      <p>Uruchom poniższe polecenia w katalogu z kodem AutoTier.</p>
-    </div>
-    <div>
-      <p class="kicker">PowerShell / w katalogu projektu</p>
-      <pre><code>$env:DISCORD_BOT_TOKEN = "TOKEN_BOTA"
-$env:QUEUE_CHANNEL_ID = "ID_KANAŁU"
-$env:QUEUE_AUTHOR_ID = "ID_AUTORA_KOLEJKI"
-$env:QUEUE_LABELS = "Join,Join Queue,Enter Queue"
-cargo run --release</code></pre>
-      <p>Trzymaj token bota lokalnie. Po uruchomieniu użyj <code>rearm</code>, aby wznowić nasłuch, lub <code>stop</code>, aby go wstrzymać.</p>
-    </div>
-  </div></section>
   <section class="band"><div class="wrap">
-    <h2>Pytania</h2>
-    <details><summary>Czy AutoTier zapisuje mnie do kolejki?</summary><p>AutoTier otwiera wiadomość. W Discordzie samodzielnie klikasz przycisk i sprawdzasz, czy kolejka przyjęła zgłoszenie.</p></details>
-    <details><summary>Czy mogę użyć tokena swojego konta?</summary><p>Do konfiguracji używaj wyłącznie tokena bota Discord.</p></details>
-    <details><summary>Co się dzieje, gdy etykieta jest inna?</summary><p>Wpisz dokładną etykietę w <code>QUEUE_LABELS</code>. Wielkość liter nie ma znaczenia.</p></details>
+    <h2>FAQ</h2>
+    <details><summary>Does AutoTier join the queue for me?</summary><p>You click the join button in Discord and check whether your entry was accepted. AutoTier opens the message for you.</p></details>
+    <details><summary>What happens after the message opens?</summary><p>Monitoring pauses. Enter <code>rearm</code> in AutoTier to start watching again.</p></details>
   </div></section>
 </main>
-  <footer><div class="wrap bar"><span>AutoTier / narzędzie do kolejek</span><nav aria-label="Informacje o projekcie"><a href="terms.html">Regulamin</a><a href="privacy.html">Prywatność</a><a href="contact.html">Kontakt</a></nav></div></footer>
+  <footer><div class="wrap bar"><span>AutoTier / Discord queue monitor</span><nav aria-label="Project information"><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a></nav></div></footer>
 </body>
 </html>
