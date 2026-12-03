@@ -7,23 +7,29 @@
   <meta name="theme-color" content="#101210">
   <title>Contact — AutoTier</title>
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/style.css?v=contact">
 </head>
 <body>
   <header><div class="wrap bar">
     <a class="brand" href="./"><span class="mark" aria-hidden="true">›</span>AutoTier</a>
     <nav aria-label="Main navigation"><a href="./#how-it-works">How it works</a><a href="pricing.html">Pricing</a><a href="contact.html" aria-current="page">Contact</a></nav>
   </div></header>
-  <main class="wrap prose">
-    <h1>Contact</h1>
-    <h2>Discord</h2>
-    <p>Message us for access or help with AutoTier.</p>
-    <div class="contact-copy">
-      <label for="discord-username">Discord username</label>
-      <input id="discord-username" type="text" readonly value="nesza4">
-      <button class="button" type="button" id="copy-username" hidden>Copy username</button>
+  <main class="wrap contact-page">
+    <div class="contact-intro">
+      <h1>Contact</h1>
+      <p class="lead">Message us on Discord to buy AutoTier access or get help with the queue monitor.</p>
     </div>
-    <p class="copy-status" id="copy-status" role="status"></p>
+    <section class="contact-card" aria-labelledby="discord-heading">
+      <div class="contact-card-header"><h2 id="discord-heading">Discord</h2></div>
+      <div class="contact-card-body">
+        <label for="discord-username">Username</label>
+        <div class="contact-copy">
+          <input id="discord-username" type="text" readonly value="nesza4">
+          <button class="button" type="button" id="copy-username" hidden>Copy username</button>
+        </div>
+        <p class="copy-status" id="copy-status" role="status"></p>
+      </div>
+    </section>
   </main>
   <script src="assets/contact.js" defer></script>
   <footer><div class="wrap bar"><span>AutoTier / Discord queue monitor</span><nav aria-label="Project information"><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a></nav></div></footer>
